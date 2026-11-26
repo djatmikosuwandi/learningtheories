@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul Perkuliahan: Networked Inquiry-Based Learning (N-IBL)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        nibl: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        },
+                        indigoDeep: {
+                            800: '#1e1b4b',
+                            900: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #115e59 100%);
+        }
+        .nav-active {
+            border-bottom: 3px solid #0d9488;
+            color: #0f766e;
+            font-weight: 700;
+        }
+        .phase-btn-active {
+            background-color: #0d9488;
+            color: #ffffff;
+            border-color: #0d9488;
+            box-shadow: 0 4px 6px -1px rgba(13, 148, 136, 0.25);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased flex flex-col min-h-screen">
+
+    <!-- Header Navigation -->
+    <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-700 to-teal-600 text-white flex items-center justify-center text-lg shadow">
+                    <i class="fa-solid fa-diagram-project"></i>
+                </div>
+                <div>
+                    <span class="block text-[11px] font-bold uppercase tracking-wider text-teal-700">Teori Belajar & Pembelajaran</span>
+                    <h1 class="text-sm sm:text-base font-extrabold text-slate-900 leading-tight">Networked Inquiry-Based Learning</h1>
+                </div>
+            </div>
+            <div class="hidden md:flex items-center space-x-5 text-xs sm:text-sm font-medium text-slate-600">
+                <button onclick="switchSection('bagian1')" class="hover:text-teal-700 transition">1. Integrasi Teori</button>
+                <button onclick="switchSection('bagian2')" class="hover:text-teal-700 transition">2. Kerangka N-IBL</button>
+                <button onclick="switchSection('bagian3')" class="hover:text-teal-700 transition">3. Sintaks 5-Fase</button>
+                <button onclick="switchSection('bagian4')" class="hover:text-teal-700 transition">4. Contoh Kasus</button>
+                <button onclick="switchSection('bagian5')" class="bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 rounded-xl font-semibold transition shadow-sm flex items-center gap-2">
+                    <i class="fa-solid fa-pen-ruler"></i> Lembar Kerja
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section & Sub-CPMK -->
+    <section class="hero-gradient text-white py-12 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto space-y-6">
+            <div class="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-md border border-white/15 px-3.5 py-1.5 rounded-full text-xs font-semibold text-teal-300">
+                <i class="fa-solid fa-atom"></i>
+                <span>Sinergi Konstruktivisme Sosial (Vygotsky) & Konektivisme Digital (Siemens & Downes)</span>
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight max-w-4xl leading-tight">
+                Desain Pembelajaran Berbasis <span class="text-teal-400">Networked Inquiry-Based Learning</span> (N-IBL)
+            </h2>
+            
+            <!-- Sub-CPMK Card -->
+            <div class="bg-slate-900/75 backdrop-blur-md border border-teal-500/30 rounded-2xl p-5 sm:p-6 max-w-5xl">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-bullseye"></i> Capaian Pembelajaran Mata Kuliah (Sub-CPMK)
+                </h3>
+                <div class="grid md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-200">
+                    <div class="flex items-start gap-3 bg-white/5 p-4 rounded-xl border border-white/10">
+                        <span class="w-6 h-6 rounded-full bg-indigo-500 text-white font-bold flex items-center justify-center shrink-0 text-xs">1</span>
+                        <p><strong>Mengintegrasikan</strong> prinsip belajar konstruktivisme sosial (<em>Vygotskian</em>) dan konektivisme digital (<em>Siemens & Downes</em>) dalam kerangka rancangan pembelajaran kontemporer.</p>
+                    </div>
+                    <div class="flex items-start gap-3 bg-white/5 p-4 rounded-xl border border-white/10">
+                        <span class="w-6 h-6 rounded-full bg-teal-500 text-slate-950 font-bold flex items-center justify-center shrink-0 text-xs">2</span>
+                        <p><strong>Mendesain</strong> aktivitas pembelajaran berbasis <em>Networked Inquiry-Based Learning</em> (N-IBL) yang memadukan interaksi dialogis manusia dengan pemanfaatan jaringan pengetahuan digital secara terstruktur.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sticky Section Navigation Tabs -->
+    <div class="bg-white border-b border-slate-200 sticky top-16 z-40 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex overflow-x-auto space-x-6 sm:space-x-8">
+            <button onclick="switchSection('bagian1')" id="tab-bagian1" class="sec-tab nav-active py-4 text-xs sm:text-sm whitespace-nowrap transition focus:outline-none">
+                <i class="fa-solid fa-scale-balanced mr-1.5"></i> Bagian 1: Integrasi Teori
+            </button>
+            <button onclick="switchSection('bagian2')" id="tab-bagian2" class="sec-tab text-slate-500 hover:text-slate-800 py-4 text-xs sm:text-sm font-medium whitespace-nowrap transition focus:outline-none">
+                <i class="fa-solid fa-cubes mr-1.5"></i> Bagian 2: Kerangka N-IBL
+            </button>
+            <button onclick="switchSection('bagian3')" id="tab-bagian3" class="sec-tab text-slate-500 hover:text-slate-800 py-4 text-xs sm:text-sm font-medium whitespace-nowrap transition focus:outline-none">
+                <i class="fa-solid fa-list-ol mr-1.5"></i> Bagian 3: Sintaks 5-Fase
+            </button>
+            <button onclick="switchSection('bagian4')" id="tab-bagian4" class="sec-tab text-slate-500 hover:text-slate-800 py-4 text-xs sm:text-sm font-medium whitespace-nowrap transition focus:outline-none">
+                <i class="fa-solid fa-flask mr-1.5"></i> Bagian 4: Contoh Penerapan
+            </button>
+            <button onclick="switchSection('bagian5')" id="tab-bagian5" class="sec-tab text-slate-500 hover:text-slate-800 py-4 text-xs sm:text-sm font-medium whitespace-nowrap transition focus:outline-none">
+                <i class="fa-solid fa-file-signature mr-1.5"></i> Bagian 5: Lembar Kerja & Referensi
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full">
+
+        <!-- BAGIAN 1: LANDASAN KONSEPTUAL INTEGRASI TEORI -->
+        <section id="bagian1" class="sec-panel space-y-8">
+            <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+                <div class="border-b border-slate-100 pb-4">
+                    <span class="text-xs font-bold text-teal-700 bg-teal-50 px-3 py-1 rounded-full">1.1 Titik Temu Epistemologis</span>
+                    <h3 class="text-xl font-bold text-slate-900 mt-2">Mengapa Memadukan Konstruktivisme Sosial dan Konektivisme Digital?</h3>
+                    <p class="text-sm text-slate-600 mt-1">
+                        Dalam praktik pembelajaran modern, memisahkan interaksi sosial manusia dari ekosistem teknologi digital tidak lagi relevan. Keduanya saling melengkapi untuk mengatasi kelemahan masing-masing jika berdiri sendiri:
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Vygotsky Card -->
+                    <div class="p-6 rounded-2xl bg-indigo-50/60 border border-indigo-200 space-y-3">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-people-arrows"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-indigo-950 text-base">Konstruktivisme Sosial (Lev Vygotsky)</h4>
+                                <span class="text-xs text-indigo-700 font-medium">Fokus: <em>Bagaimana</em> makna dinegosiasikan</span>
+                            </div>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            Berfokus pada negosiasi makna melalui dialog, bahasa, interaksi antarmanusia (<strong><em>More Knowledgeable Other</em> / MKO</strong>), dan bantuan bertahap (<strong><em>Scaffolding</em></strong>) di dalam <strong><em>Zone of Proximal Development</em> (ZPD)</strong>.
+                        </p>
+                        <div class="bg-white/80 p-3 rounded-xl border border-indigo-100 text-xs text-rose-800">
+                            <strong><i class="fa-solid fa-circle-exclamation mr-1"></i> Kelemahan jika berdiri sendiri:</strong> Sering kali terbatas pada ruang kelas fisik dan sumber pengetahuan lokal.
+                        </div>
+                    </div>
+
+                    <!-- Siemens & Downes Card -->
+                    <div class="p-6 rounded-2xl bg-teal-50/60 border border-teal-200 space-y-3">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-network-wired"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-teal-950 text-base">Konektivisme Digital (Siemens & Downes)</h4>
+                                <span class="text-xs text-teal-700 font-medium">Fokus: <em>Di mana</em> pengetahuan terdistribusi</span>
+                            </div>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            Berfokus pada distribusi pengetahuan di simpul-simpul digital, basis data, pakar global, dan AI, serta bagaimana pembelajar mengkurasi, menghubungkan, dan memperbarui informasi (<strong><em>currency</em></strong>).
+                        </p>
+                        <div class="bg-white/80 p-3 rounded-xl border border-teal-100 text-xs text-rose-800">
+                            <strong><i class="fa-solid fa-circle-exclamation mr-1"></i> Kelemahan jika berdiri sendiri:</strong> Tanpa dialog dan <em>scaffolding</em> kuat, mahasiswa rentan mengalami <em>information overload</em> dan belajar secara superfisial.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1.2 Matriks Komparasi & Sinergi Teoritis -->
+            <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-5">
+                <div class="border-b border-slate-100 pb-4">
+                    <span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full">1.2 Sintesis Konseptual</span>
+                    <h3 class="text-xl font-bold text-slate-900 mt-2">Matriks Komparasi & Sinergi Teoritis dalam <em>Networked Inquiry</em></h3>
+                </div>
+
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-slate-900 text-white">
+                                <th class="p-4 font-bold">Dimensi Pembelajaran</th>
+                                <th class="p-4 font-bold text-indigo-300">Konstruktivisme Sosial (Vygotsky)</th>
+                                <th class="p-4 font-bold text-teal-300">Konektivisme Digital (Siemens & Downes)</th>
+                                <th class="p-4 font-bold text-amber-300">Sinergi dalam <em>Networked Inquiry</em></th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 bg-white">
+                            <tr class="hover:bg-slate-50 transition">
+                                <td class="p-4 font-bold text-slate-900">Lokasi Pengetahuan</td>
+                                <td class="p-4 text-slate-600">Terkonstruksi secara sosial melalui interaksi budaya dan dialog.</td>
+                                <td class="p-4 text-slate-600">Terdistribusi di dalam jaringan (<em>nodes</em>), komunitas daring, dan perangkat non-manusia.</td>
+                                <td class="p-4 font-medium text-slate-800 bg-teal-50/40">Pengetahuan diakses dari jaringan global, lalu dimaknai ulang melalui negosiasi sosial kelompok.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 transition">
+                                <td class="p-4 font-bold text-slate-900">Mekanisme Belajar</td>
+                                <td class="p-4 text-slate-600">Internalisasi konsep melalui <em>scaffolding</em> dan kolaborasi sebaya.</td>
+                                <td class="p-4 text-slate-600">Agregasi, kurasi, menghubungkan simpul, dan pengambilan keputusan.</td>
+                                <td class="p-4 font-medium text-slate-800 bg-teal-50/40">Mahasiswa mengkurasi simpul digital (konektivis) dengan panduan pertanyaan pemantik/LKS (konstruktivis).</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 transition">
+                                <td class="p-4 font-bold text-slate-900">Peran Pendidik</td>
+                                <td class="p-4 text-slate-600">Fasilitator dialog dan penyedia <em>scaffolding</em> pada area ZPD.</td>
+                                <td class="p-4 text-slate-600">Kurator jaringan, penghubung simpul, dan pelatih literasi informasi.</td>
+                                <td class="p-4 font-medium text-slate-800 bg-teal-50/40">Arsitek ekosistem inkuiri yang merancang struktur jaringan sekaligus membimbing pemaknaan kritis.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 transition">
+                                <td class="p-4 font-bold text-slate-900">Peran Teknologi</td>
+                                <td class="p-4 text-slate-600">Alat mediasi budaya dan komunikasi kolaboratif.</td>
+                                <td class="p-4 text-slate-600">Simpul informasi aktif (<em>non-human nodes</em>) dan ruang pertukaran (<em>exchange hub</em>).</td>
+                                <td class="p-4 font-medium text-slate-800 bg-teal-50/40">Ruang kolaborasi sinkron/asinkron (LMS, Notion, Miro) yang menghubungkan tim dengan pakar/data luar.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- BAGIAN 2: KERANGKA KERJA N-IBL -->
+        <section id="bagian2" class="sec-panel hidden space-y-8">
+            <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                <span class="text-xs font-bold text-teal-700 bg-teal-50 px-3 py-1 rounded-full">2.1 Definisi Konseptual</span>
+                <h3 class="text-xl font-bold text-slate-900">Apa itu <em>Networked Inquiry-Based Learning</em> (N-IBL)?</h3>
+                <blockquote class="border-l-4 border-teal-600 pl-4 py-3 pr-4 bg-slate-50 rounded-r-xl text-sm sm:text-base text-slate-700 leading-relaxed">
+                    <strong><em>Networked Inquiry-Based Learning</em> (N-IBL)</strong> adalah pendekatan pedagogis berbasis penyelidikan (inkuiri) di mana peserta didik memecahkan masalah autentik melalui siklus investigasi kolaboratif yang terhubung langsung dengan jejaring pengetahuan digital, sumber data mutakhir, dan komunitas pakar di luar batas ruang kelas.
+                </blockquote>
+            </div>
+
+            <!-- 2.2 Prinsip Utama Perancangan N-IBL -->
+            <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+                <div class="border-b border-slate-100 pb-4">
+                    <span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full">2.2 Pilar Desain Pedagogis</span>
+                    <h3 class="text-xl font-bold text-slate-900 mt-2">Empat Prinsip Utama Perancangan N-IBL</h3>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-6">
+                    <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50/70 hover:border-teal-400 transition space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="w-8 h-8 rounded-xl bg-teal-600 text-white font-bold text-sm flex items-center justify-center">1</span>
+                            <i class="fa-solid fa-compass text-teal-600 text-xl"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-base">Inkuiri Berbasis Masalah Autentik (<em>Authentic Driving Question</em>)</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Penyelidikan dimulai dari pertanyaan terbuka yang kompleks sehingga tidak bisa dijawab hanya dengan satu buku teks, memaksa siswa menjelajahi berbagai simpul digital.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50/70 hover:border-indigo-400 transition space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-bold text-sm flex items-center justify-center">2</span>
+                            <i class="fa-solid fa-hands-holding-circle text-indigo-600 text-xl"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-base">Keseimbangan <em>Networked Autonomy</em> & <em>Social Scaffolding</em></h4>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Kebebasan menjelajahi jaringan digital diimbangi dengan struktur bimbingan kelompok (<em>peer scaffolding</em>) dan rubrik validasi sumber dari dosen/guru.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50/70 hover:border-teal-400 transition space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="w-8 h-8 rounded-xl bg-teal-600 text-white font-bold text-sm flex items-center justify-center">3</span>
+                            <i class="fa-solid fa-comments text-teal-600 text-xl"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-base">Dialogis Lintas Batas (<em>Boundary-Crossing Dialogue</em>)</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Diskusi tidak berhenti di dalam kelompok internal kelas, melainkan meluas ke forum publik, pakar industri, atau komunitas daring untuk menguji validitas temuan.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50/70 hover:border-indigo-400 transition space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-bold text-sm flex items-center justify-center">4</span>
+                            <i class="fa-solid fa-share-nodes text-indigo-600 text-xl"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-base">Produksi Artefak Pengetahuan Terbuka (<em>Open Knowledge Artifacts</em>)</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Hasil akhir inkuiri dipublikasikan kembali ke dalam jaringan (blog, repositori, video edukasi, atau infografis interaktif) untuk mendapatkan umpan balik komunitas.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BAGIAN 3: SINTAKS DESAIN AKTIVITAS PEMBELAJARAN N-IBL (MODEL 5-FASE) -->
+        <section id="bagian3" class="sec-panel hidden space-y-8">
+            <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+                <div class="border-b border-slate-100 pb-4">
+                    <span class="text-xs font-bold text-teal-700 bg-teal-50 px-3 py-1 rounded-full">Bagian 3 • Operasionalisasi dalam RPS / Modul Ajar</span>
+                    <h3 class="text-xl font-bold text-slate-900 mt-2">Sintaks Desain Aktivitas Pembelajaran N-IBL (Model 5-Fase Interaktif)</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">Klik setiap fase di bawah ini untuk membedah peran spesifik Pendidik dan Peserta Didik.</p>
+                </div>
+
+                <!-- Interactive Phase Stepper Buttons -->
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+                    <button onclick="selectPhase(1)" id="pbtn-1" class="phase-btn phase-btn-active border border-slate-200 rounded-xl p-3 text-left transition">
+                        <span class="block text-[10px] font-bold uppercase opacity-80">Fase 01</span>
+                        <span class="text-xs sm:text-sm font-bold leading-tight block mt-0.5">Orientasi & ZPD Jaringan</span>
+                    </button>
+                    <button onclick="selectPhase(2)" id="pbtn-2" class="phase-btn bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-xl p-3 text-left transition">
+                        <span class="block text-[10px] font-bold uppercase opacity-80">Fase 02</span>
+                        <span class="text-xs sm:text-sm font-bold leading-tight block mt-0.5">Agregasi & Kurasi</span>
+                    </button>
+                    <button onclick="selectPhase(3)" id="pbtn-3" class="phase-btn bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-xl p-3 text-left transition">
+                        <span class="block text-[10px] font-bold uppercase opacity-80">Fase 03</span>
+                        <span class="text-xs sm:text-sm font-bold leading-tight block mt-0.5">Negosiasi Makna Sosial</span>
+                    </button>
+                    <button onclick="selectPhase(4)" id="pbtn-4" class="phase-btn bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-xl p-3 text-left transition">
+                        <span class="block text-[10px] font-bold uppercase opacity-80">Fase 04</span>
+                        <span class="text-xs sm:text-sm font-bold leading-tight block mt-0.5">Validasi & Kreasi Artefak</span>
+                    </button>
+                    <button onclick="selectPhase(5)" id="pbtn-5" class="phase-btn bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-xl p-3 text-left transition col-span-2 sm:col-span-1">
+                        <span class="block text-[10px] font-bold uppercase opacity-80">Fase 05</span>
+                        <span class="text-xs sm:text-sm font-bold leading-tight block mt-0.5">Umpan Balik & Refleksi</span>
+                    </button>
+                </div>
+
+                <!-- Phase 1 Panel -->
+                <div id="ppanel-1" class="phase-panel bg-slate-50 rounded-2xl p-6 border border-slate-200 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                        <h4 class="text-lg font-extrabold text-slate-900">Fase 1: Orientasi Masalah & Pemetaan ZPD Jaringan (<em>Problem Framing & Network Mapping</em>)</h4>
+                        <span class="text-xs font-bold bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">Konstruktivis + Konektivis</span>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-5 text-xs sm:text-sm">
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-2">
+                            <h5 class="font-bold text-indigo-800 flex items-center gap-2"><i class="fa-solid fa-chalkboard-user"></i> Aktivitas Pendidik</h5>
+                            <p class="text-slate-600 leading-relaxed">Menyajikan fenomena/masalah dunia nyata untuk memicu konflik kognitif, lalu memetakan pengetahuan awal siswa (<strong>ZPD</strong>) serta memperkenalkan simpul-simpul informasi kredibel awal (<strong><em>seed nodes</em></strong>).</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-2">
+                            <h5 class="font-bold text-teal-800 flex items-center gap-2"><i class="fa-solid fa-user-graduate"></i> Aktivitas Peserta Didik</h5>
+                            <p class="text-slate-600 leading-relaxed">Merumuskan pertanyaan penelitian/inkuiri kelompok dan memetakan rencana <strong><em>Personal/Group Learning Network</em></strong> (sumber data, pakar, dan alat digital yang akan ditelusuri).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 2 Panel -->
+                <div id="ppanel-2" class="phase-panel hidden bg-slate-50 rounded-2xl p-6 border border-slate-200 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                        <h4 class="text-lg font-extrabold text-slate-900">Fase 2: Agregasi & Kurasi Terbimbing (<em>Guided Aggregation & Curation</em>)</h4>
+                        <span class="text-xs font-bold bg-teal-100 text-teal-800 px-3 py-1 rounded-full">Konektivisme + Scaffolding</span>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-5 text-xs sm:text-sm">
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-2">
+                            <h5 class="font-bold text-indigo-800 flex items-center gap-2"><i class="fa-solid fa-chalkboard-user"></i> Aktivitas Pendidik</h5>
+                            <p class="text-slate-600 leading-relaxed">Memberikan <strong><em>scaffolding</em></strong> berupa panduan evaluasi kredibilitas informasi (misal: metode <strong>SIFT</strong> atau <strong>CRAAP Test</strong>) dan matriks sintesis bacaan agar siswa tidak tenggelam dalam <em>information overload</em>.</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-2">
+                            <h5 class="font-bold text-teal-800 flex items-center gap-2"><i class="fa-solid fa-user-graduate"></i> Aktivitas Peserta Didik</h5>
+                            <p class="text-slate-600 leading-relaxed">Mengumpulkan data dari beragam simpul non-manusia (jurnal terbuka, basis data statistik, AI asisten, podcast pakar) secara mandiri, lalu menyaring dan mengorganisasikannya di ruang kerja digital bersama (seperti <strong>Notion, Padlet, atau Zotero Group</strong>).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 3 Panel -->
+                <div id="ppanel-3" class="phase-panel hidden bg-slate-50 rounded-2xl p-6 border border-slate-200 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                        <h4 class="text-lg font-extrabold text-slate-900">Fase 3: Negosiasi Makna & Konstruksi Kolaboratif (<em>Social Sense-Making</em>)</h4>
+                        <span class="text-xs font-bold bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">Inti Konstruktivisme Sosial</span>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-5 text-xs sm:text-sm">
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-2">
+                            <h5 class="font-bold text-indigo-800 flex items-center gap-2"><i class="fa-solid fa-chalkboard-user"></i> Aktivitas Pendidik</h5>
+                            <p class="text-slate-600 leading-relaxed">Bertindak sebagai <strong><em>More Knowledgeable Other</em> (MKO)</strong> yang memfasilitasi dialog kritis (<em>Socratic questioning</em>) saat kelompok mengalami kebuntuan dalam menghubungkan konsep-konsep yang bertentangan.</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-2">
+                            <h5 class="font-bold text-teal-800 flex items-center gap-2"><i class="fa-solid fa-user-graduate"></i> Aktivitas Peserta Didik</h5>
+                            <p class="text-slate-600 leading-relaxed">Berdiskusi secara intensif dalam kelompok (konstruktivisme sosial) untuk membandingkan temuan antaranggota, mendebat perbedaan sudut pandang, dan mensintesisnya menjadi kerangka solusi/hipotesis bersama.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 4 Panel -->
+                <div id="ppanel-4" class="phase-panel hidden bg-slate-50 rounded-2xl p-6 border border-slate-200 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                        <h4 class="text-lg font-extrabold text-slate-900">Fase 4: Validasi Eksternal & Kreasi Artefak (<em>Network Validation & Artifact Creation</em>)</h4>
+                        <span class="text-xs font-bold bg-teal-100 text-teal-800 px-3 py-1 rounded-full">Konektivisme Eksternal</span>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-5 text-xs sm:text-sm">
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-2">
+                            <h5 class="font-bold text-indigo-800 flex items-center gap-2"><i class="fa-solid fa-chalkboard-user"></i> Aktivitas Pendidik</h5>
+                            <p class="text-slate-600 leading-relaxed">Menghubungkan kelas dengan <strong>simpul manusia eksternal</strong> (praktisi, dosen tamu, atau komunitas daring) serta menetapkan standar rubrik kualitas produk.</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-2">
+                            <h5 class="font-bold text-teal-800 flex items-center gap-2"><i class="fa-solid fa-user-graduate"></i> Aktivitas Peserta Didik</h5>
+                            <p class="text-slate-600 leading-relaxed">Menguji temuan kelompok melalui wawancara singkat/konsultasi dengan pakar eksternal, lalu memproduksi artefak pengetahuan digital (purwarupa, laporan interaktif, video dokumenter, atau repositori proyek) dan memublikasikannya ke <strong>ruang pertukaran (<em>exchange space</em>)</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 5 Panel -->
+                <div id="ppanel-5" class="phase-panel hidden bg-slate-50 rounded-2xl p-6 border border-slate-200 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                        <h4 class="text-lg font-extrabold text-slate-900">Fase 5: Umpan Balik Jaringan & Refleksi Metakognitif (<em>Network Feedback & Reflection</em>)</h4>
+                        <span class="text-xs font-bold bg-amber-100 text-amber-800 px-3 py-1 rounded-full">Metakognisi & Iterasi</span>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-5 text-xs sm:text-sm">
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-2">
+                            <h5 class="font-bold text-indigo-800 flex items-center gap-2"><i class="fa-solid fa-chalkboard-user"></i> Aktivitas Pendidik</h5>
+                            <p class="text-slate-600 leading-relaxed">Memandu sesi refleksi mendalam terkait proses belajar siswa—baik dari sisi penguasaan konsep maupun efektivitas strategi menavigasi jaringan digital.</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-2">
+                            <h5 class="font-bold text-teal-800 flex items-center gap-2"><i class="fa-solid fa-user-graduate"></i> Aktivitas Peserta Didik</h5>
+                            <p class="text-slate-600 leading-relaxed">Memberikan <strong><em>peer-review</em></strong> konstruktif terhadap karya kelompok lain maupun merespons komentar dari jejaring luar, kemudian menuliskan jurnal refleksi tentang bagaimana pemahaman mereka berubah selama proses inkuiri.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BAGIAN 4: CONTOH PENERAPAN RANCANGAN N-IBL DALAM MATA KULIAH -->
+        <section id="bagian4" class="sec-panel hidden space-y-8">
+            <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+                <div class="border-b border-slate-100 pb-4">
+                    <span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full">Bagian 4 • Ilustrasi Konkret (Alokasi 2–3 Pertemuan)</span>
+                    <h3 class="text-xl font-bold text-slate-900 mt-2">Contoh Penerapan Rancangan N-IBL dalam Mata Kuliah</h3>
+                </div>
+
+                <!-- Case Header Info -->
+                <div class="bg-gradient-to-r from-slate-900 to-indigo-950 text-white p-6 rounded-2xl space-y-3">
+                    <div class="flex flex-wrap gap-2 text-xs">
+                        <span class="bg-teal-500/20 text-teal-300 border border-teal-500/30 px-3 py-1 rounded-full font-semibold">
+                            Mata Kuliah / Topik: Etika Kecerdasan Buatan dalam Pendidikan (Perguruan Tinggi)
+                        </span>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Pertanyaan Pemantik (Driving Question):</span>
+                        <p class="text-base sm:text-lg font-bold mt-1 leading-snug">
+                            "Bagaimana merancang kebijakan penggunaan Generative AI di perguruan tinggi yang menjaga integritas akademik tanpa menghambat inovasi belajar mahasiswa?"
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 5 Step Concrete Timeline -->
+                <div class="space-y-4">
+                    <div class="flex items-start gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <span class="w-8 h-8 rounded-full bg-indigo-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                        <div class="text-xs sm:text-sm space-y-1">
+                            <h4 class="font-bold text-slate-900">Fase 1 (ZPD & <em>Seed Nodes</em>)</h4>
+                            <p class="text-slate-600 leading-relaxed">Dosen membagi mahasiswa ke dalam tim kecil (peran: pembuat kebijakan, dosen, mahasiswa, pengembang teknologi) dan memberikan 3 artikel kebijakan UNESCO/universitas global sebagai simpul awal.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <span class="w-8 h-8 rounded-full bg-teal-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                        <div class="text-xs sm:text-sm space-y-1">
+                            <h4 class="font-bold text-slate-900">Fase 2 (Kurasi + <em>Scaffolding</em>)</h4>
+                            <p class="text-slate-600 leading-relaxed">Mahasiswa menggunakan Google Scholar, Perplexity/AI riset, dan LinkedIn untuk mencari studi kasus pelanggaran maupun praktik baik AI di kampus dunia, lalu mendokumentasikannya pada tabel kurasi bersama di Notion.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <span class="w-8 h-8 rounded-full bg-indigo-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                        <div class="text-xs sm:text-sm space-y-1">
+                            <h4 class="font-bold text-slate-900">Fase 3 (Konstruktivisme Sosial)</h4>
+                            <p class="text-slate-600 leading-relaxed">Tiap kelompok melakukan debat terstruktur (<em>peer scaffolding</em>) untuk menyepakati draf pedoman etika AI, dengan dosen berkeliling memberikan pertanyaan kritis pada titik-titik kelemahan argumen mereka.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <span class="w-8 h-8 rounded-full bg-teal-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+                        <div class="text-xs sm:text-sm space-y-1">
+                            <h4 class="font-bold text-slate-900">Fase 4 (Konektivisme & Publikasi)</h4>
+                            <p class="text-slate-600 leading-relaxed">Draf pedoman dikemas dalam bentuk infografis interaktif/artikel ringkas dan diunggah ke forum diskusi terbuka (LinkedIn/Medium/LMS) dengan menandai (<em>mention</em>) dosen atau praktisi EdTech untuk mendapatkan tanggapan.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <span class="w-8 h-8 rounded-full bg-amber-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">5</span>
+                        <div class="text-xs sm:text-sm space-y-1">
+                            <h4 class="font-bold text-slate-900">Fase 5 (Refleksi)</h4>
+                            <p class="text-slate-600 leading-relaxed">Mahasiswa merevisi draf kebijakan berdasarkan masukan dari jaringan eksternal dan menuliskan refleksi metakognitif.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BAGIAN 5: LEMBAR KERJA PERANCANGAN N-IBL & REFERENSI -->
+        <section id="bagian5" class="sec-panel hidden space-y-8">
+            <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-100 pb-4 gap-3">
+                    <div>
+                        <span class="text-xs font-bold text-teal-700 bg-teal-50 px-3 py-1 rounded-full">Bagian 5 • Tugas Mahasiswa (Interactive Builder)</span>
+                        <h3 class="text-xl font-bold text-slate-900 mt-2">Lembar Kerja Perancangan <em>Networked Inquiry-Based Learning</em> (N-IBL)</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">Isi matriks rancangan di bawah ini untuk satu unit aktivitas pembelajaran pada bidang studi Anda, lalu unduh hasilnya.</p>
+                    </div>
+                    <div class="flex gap-2 self-start">
+                        <button onclick="clearWorksheet()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
+                            Reset Form
+                        </button>
+                        <button onclick="exportWorksheet()" class="bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shadow flex items-center gap-2">
+                            <i class="fa-solid fa-download"></i> Unduh Rancangan (.TXT)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Interactive Matrix Table -->
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-slate-900 text-white">
+                                <th class="p-4 font-bold w-1/3">Komponen Rancangan</th>
+                                <th class="p-4 font-bold w-2/3">Deskripsi Rancangan Pembelajaran Anda</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 bg-white">
+                            <tr>
+                                <td class="p-4 align-top bg-slate-50/70">
+                                    <span class="font-bold text-slate-900 block">1. Identitas Pembelajaran</span>
+                                    <span class="text-xs text-slate-500">Mata Pelajaran/Kuliah, Jenjang, Topik, dan Alokasi Waktu.</span>
+                                </td>
+                                <td class="p-4">
+                                    <textarea id="ws-1" rows="2" placeholder="Contoh: Mata Kuliah Biologi Lingkungan | Jenjang S1 | Topik: Mikroplastik di Ekosistem Pesisir | Alokasi: 2 Pertemuan (2x100 menit)" class="w-full p-3 text-xs sm:text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none"></textarea>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 align-top bg-slate-50/70">
+                                    <span class="font-bold text-slate-900 block">2. Pertanyaan Pemantik Inkuiri</span>
+                                    <span class="text-xs text-slate-500">Rumuskan 1 <em>Driving Question</em> terbuka dan autentik yang memicu penyelidikan.</span>
+                                </td>
+                                <td class="p-4">
+                                    <textarea id="ws-2" rows="2" placeholder="Tuliskan pertanyaan terbuka yang kompleks sehingga memaksa mahasiswa menjelajahi berbagai simpul digital..." class="w-full p-3 text-xs sm:text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none"></textarea>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 align-top bg-slate-50/70">
+                                    <span class="font-bold text-slate-900 block">3. Desain Ekosistem Jaringan (Konektivisme)</span>
+                                    <span class="text-xs text-slate-500">Sebutkan spesifik: (a) <em>Seed Nodes</em> (sumber awal), (b) <em>Non-Human Nodes</em> (basis data/AI/alat), dan (c) <em>Exchange Space</em> (platform kolaborasi & publikasi).</span>
+                                </td>
+                                <td class="p-4">
+                                    <textarea id="ws-3" rows="3" placeholder="(a) Seed Nodes: ...&#10;(b) Non-Human Nodes: ...&#10;(c) Exchange Space: ..." class="w-full p-3 text-xs sm:text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none"></textarea>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 align-top bg-slate-50/70">
+                                    <span class="font-bold text-slate-900 block">4. Strategi <em>Scaffolding</em> (Konstruktivisme Sosial)</span>
+                                    <span class="text-xs text-slate-500">Jelaskan bantuan bertahap yang diberikan guru/dosen (LKS, pertanyaan pemandu, rubrik kurasi) serta mekanisme kolaborasi antar-sebaya (<em>peer scaffolding</em>).</span>
+                                </td>
+                                <td class="p-4">
+                                    <textarea id="ws-4" rows="3" placeholder="Uraikan instrumen scaffolding pendidik dan struktur diskusi/debat kelompok..." class="w-full p-3 text-xs sm:text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none"></textarea>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 align-top bg-slate-50/70">
+                                    <span class="font-bold text-slate-900 block">5. Alur Aktivitas 5-Fase N-IBL</span>
+                                    <span class="text-xs text-slate-500">Uraikan langkah kegiatan pendidik dan peserta didik secara berurutan dari Fase 1 hingga Fase 5.</span>
+                                </td>
+                                <td class="p-4">
+                                    <textarea id="ws-5" rows="5" placeholder="Fase 1 (Orientasi & ZPD Jaringan): ...&#10;Fase 2 (Agregasi & Kurasi): ...&#10;Fase 3 (Negosiasi Makna Sosial): ...&#10;Fase 4 (Validasi Eksternal & Kreasi Artefak): ...&#10;Fase 5 (Umpan Balik Jaringan & Refleksi): ..." class="w-full p-3 text-xs sm:text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none"></textarea>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 align-top bg-slate-50/70">
+                                    <span class="font-bold text-slate-900 block">6. Asesmen Autentik Proses & Produk</span>
+                                    <span class="text-xs text-slate-500">Jelaskan bagaimana Anda menilai kualitas kurasi jaringan, interaksi kolaboratif kelompok, dan artefak pengetahuan akhir.</span>
+                                </td>
+                                <td class="p-4">
+                                    <textarea id="ws-6" rows="3" placeholder="Jelaskan rubrik asesmen proses kurasi, peer-assessment kolaborasi, dan penilaian artefak digital..." class="w-full p-3 text-xs sm:text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none"></textarea>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Referensi Akademis Modul -->
+            <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-book-bookmark text-teal-600"></i> Referensi Akademis Modul
+                </h3>
+                <ul class="grid md:grid-cols-2 gap-3 text-xs text-slate-600 leading-relaxed">
+                    <li class="p-3.5 bg-slate-50 rounded-xl border border-slate-100">
+                        Bandura, A., & Vygotsky, L. S. (1978). <em>Mind in Society: The Development of Higher Psychological Processes</em>. Harvard University Press.
+                    </li>
+                    <li class="p-3.5 bg-slate-50 rounded-xl border border-slate-100">
+                        Downes, S. (2012). <em>Connectivism and Connective Knowledge: Essays on meaning and learning networks</em>. National Research Council Canada.
+                    </li>
+                    <li class="p-3.5 bg-slate-50 rounded-xl border border-slate-100">
+                        Garrison, D. R. (2016). <em>Thinking Collaboratively: Learning in a Community of Inquiry</em>. Routledge.
+                    </li>
+                    <li class="p-3.5 bg-slate-50 rounded-xl border border-slate-100">
+                        Siemens, G. (2005). Connectivism: A Learning Theory for the Digital Age. <em>International Journal of Instructional Technology and Distance Learning</em>, 2(1), 3–10.
+                    </li>
+                    <li class="p-3.5 bg-slate-50 rounded-xl border border-slate-100 md:col-span-2">
+                        Wang, Z., Chen, L., & Anderson, T. (2014). A Framework for Interaction and Cognitive Engagement in Connectivist Learning Contexts. <em>The International Review of Research in Open and Distributed Learning</em>, 15(2), 121–141.
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500 mt-10">
+        <p>© 2026 Mata Kuliah Teori Belajar dan Pembelajaran • Desain Pembelajaran Berbasis Networked Inquiry-Based Learning (N-IBL)</p>
+    </footer>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        // Main Section Tab Switcher
+        function switchSection(sectionId) {
+            document.querySelectorAll('.sec-panel').forEach(panel => panel.classList.add('hidden'));
+            document.querySelectorAll('.sec-tab').forEach(tab => {
+                tab.classList.remove('nav-active');
+                tab.classList.add('text-slate-500', 'font-medium');
+            });
+
+            document.getElementById(sectionId).classList.remove('hidden');
+            const activeTab = document.getElementById('tab-' + sectionId);
+            activeTab.classList.add('nav-active');
+            activeTab.classList.remove('text-slate-500', 'font-medium');
+            window.scrollTo({ top: 180, behavior: 'smooth' });
+        }
+
+        // 5-Phase N-IBL Interactive Stepper
+        function selectPhase(phaseNum) {
+            document.querySelectorAll('.phase-panel').forEach(panel => panel.classList.add('hidden'));
+            document.querySelectorAll('.phase-btn').forEach(btn => {
+                btn.classList.remove('phase-btn-active');
+                btn.classList.add('bg-slate-50', 'text-slate-700');
+            });
+
+            document.getElementById('ppanel-' + phaseNum).classList.remove('hidden');
+            const activeBtn = document.getElementById('pbtn-' + phaseNum);
+            activeBtn.classList.add('phase-btn-active');
+            activeBtn.classList.remove('bg-slate-50', 'text-slate-700');
+        }
+
+        // Toast Notification Helper
+        function showToast(msg) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-5 right-5 bg-slate-900 text-white text-xs px-4 py-3 rounded-xl shadow-2xl z-50 flex items-center space-x-2 border border-slate-700';
+            toast.innerHTML = `<i class="fa-solid fa-circle-info text-teal-400"></i><span>${msg}</span>`;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3500);
+        }
+
+        // Clear Worksheet Inputs
+        function clearWorksheet() {
+            for (let i = 1; i <= 6; i++) {
+                document.getElementById('ws-' + i).value = '';
+            }
+            showToast('Seluruh kolom lembar kerja telah dibersihkan.');
+        }
+
+        // Export Worksheet to TXT
+        function exportWorksheet() {
+            const vals = [];
+            let hasContent = false;
+            for (let i = 1; i <= 6; i++) {
+                const v = document.getElementById('ws-' + i).value.trim();
+                if (v) hasContent = true;
+                vals.push(v || '(Belum diisi)');
+            }
+
+            if (!hasContent) {
+                showToast('Harap isi minimal satu komponen rancangan sebelum mengunduh.');
+                return;
+            }
+
+            const output = `====================================================================\n` +
+                `LEMBAR KERJA PERANCANGAN NETWORKED INQUIRY-BASED LEARNING (N-IBL)\n` +
+                `Mata Kuliah: Teori Belajar dan Pembelajaran\n` +
+                `====================================================================\n\n` +
+                `1. IDENTITAS PEMBELAJARAN:\n${vals[0]}\n\n` +
+                `--------------------------------------------------------------------\n` +
+                `2. PERTANYAAN PEMANTIK INKUIRI (DRIVING QUESTION):\n${vals[1]}\n\n` +
+                `--------------------------------------------------------------------\n` +
+                `3. DESAIN EKOSISTEM JARINGAN (KONEKTIVISME):\n${vals[2]}\n\n` +
+                `--------------------------------------------------------------------\n` +
+                `4. STRATEGI SCAFFOLDING (KONSTRUKTIVISME SOSIAL):\n${vals[3]}\n\n` +
+                `--------------------------------------------------------------------\n` +
+                `5. ALUR AKTIVITAS 5-FASE N-IBL:\n${vals[4]}\n\n` +
+                `--------------------------------------------------------------------\n` +
+                `6. ASESMEN AUTENTIK PROSES & PRODUK:\n${vals[5]}\n\n` +
+                `====================================================================`;
+
+            const blob = new Blob([output], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Rancangan_Pembelajaran_N-IBL.txt';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('File Rancangan_Pembelajaran_N-IBL.txt berhasil diunduh!');
+        }
+    </script>
+</body>
+</html>
