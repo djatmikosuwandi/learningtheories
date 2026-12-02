@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul Interaktif: Karakteristik Model Pembelajaran Inovatif Abad ke-21</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        edu: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        emeraldDeep: {
+                            600: '#059669',
+                            700: '#047857',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #047857 100%);
+        }
+        .tab-active {
+            border-bottom: 3px solid #2563eb;
+            color: #1d4ed8;
+            font-weight: 700;
+        }
+        .subcard-active {
+            border-color: #2563eb;
+            background-color: #eff6ff;
+            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased flex flex-col min-h-screen">
+
+    <!-- Sticky Header Navigation -->
+    <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-edu-700 to-emerald-600 text-white flex items-center justify-center text-lg shadow">
+                    <i class="fa-solid fa-lightbulb"></i>
+                </div>
+                <div>
+                    <span class="block text-[11px] font-bold uppercase tracking-wider text-edu-700">Teori Belajar & Pembelajaran</span>
+                    <h1 class="text-sm sm:text-base font-extrabold text-slate-900 leading-tight">Model Pembelajaran Inovatif Abad ke-21</h1>
+                </div>
+            </div>
+            <nav class="hidden md:flex items-center space-x-4 text-xs font-semibold text-slate-600">
+                <button onclick="switchTab('modul1')" class="hover:text-edu-700 transition px-2 py-1">1. Kognitif Sosial</button>
+                <button onclick="switchTab('modul2')" class="hover:text-edu-700 transition px-2 py-1">2. CTL (Kontekstual)</button>
+                <button onclick="switchTab('modul3')" class="hover:text-edu-700 transition px-2 py-1">3. PjBL (Proyek)</button>
+                <button onclick="switchTab('modul4')" class="hover:text-edu-700 transition px-2 py-1">4. Kooperatif</button>
+                <button onclick="switchTab('evaluasi')" class="bg-edu-600 hover:bg-edu-700 text-white px-4 py-2 rounded-xl transition shadow-sm flex items-center gap-1.5">
+                    <i class="fa-solid fa-clipboard-check"></i> Kuis & Lembar Kerja
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Banner & Capaian Pembelajaran -->
+    <section class="hero-bg text-white py-12 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto space-y-6">
+            <div class="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-md border border-white/15 px-3.5 py-1.5 rounded-full text-xs font-semibold text-amber-300">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>Modul Perkuliahan Interaktif • Pedagogi Inovatif & Keterampilan 4C</span>
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight max-w-4xl leading-tight">
+                Menganalisis Karakteristik <span class="text-sky-300">Model Pembelajaran Inovatif</span> untuk Pembelajaran Abad ke-21
+            </h2>
+            <p class="text-slate-200 text-xs sm:text-base max-w-3xl leading-relaxed">
+                Eksplorasi mendalam mengenai mekanisme kognitif sosial (Bandura) serta tiga pilar model pembelajaran abad ke-21—Kontekstual (CTL), Berbasis Proyek (PjBL), dan Kooperatif—untuk menumbuhkan keterampilan <em>Critical Thinking, Creativity, Collaboration,</em> dan <em>Communication</em>.
+            </p>
+
+            <!-- 5 Sub-CPMK Grid -->
+            <div class="bg-slate-900/75 backdrop-blur-md border border-sky-400/25 rounded-2xl p-5 sm:p-6">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-bullseye"></i> Indikator Capaian Pembelajaran (Sub-CPMK)
+                </h3>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs text-slate-200">
+                    <div class="flex items-start gap-2.5 bg-white/5 p-3 rounded-xl border border-white/10">
+                        <span class="w-5 h-5 rounded-full bg-edu-500 text-white font-bold flex items-center justify-center shrink-0 text-[11px]">1</span>
+                        <p>Menganalisis model hubungan antara <strong>observational learning, self-efficacy,</strong> dan <strong>self-regulation</strong>.</p>
+                    </div>
+                    <div class="flex items-start gap-2.5 bg-white/5 p-3 rounded-xl border border-white/10">
+                        <span class="w-5 h-5 rounded-full bg-edu-500 text-white font-bold flex items-center justify-center shrink-0 text-[11px]">2</span>
+                        <p>Mengkaji <strong>proses kognitif sosial</strong> (<em>triadic reciprocal causation</em>) dalam proses pembelajaran.</p>
+                    </div>
+                    <div class="flex items-start gap-2.5 bg-white/5 p-3 rounded-xl border border-white/10">
+                        <span class="w-5 h-5 rounded-full bg-emerald-500 text-slate-950 font-bold flex items-center justify-center shrink-0 text-[11px]">3</span>
+                        <p>Menganalisis model <strong>pembelajaran kontekstual</strong> (<em>Contextual Teaching and Learning / CTL</em>).</p>
+                    </div>
+                    <div class="flex items-start gap-2.5 bg-white/5 p-3 rounded-xl border border-white/10">
+                        <span class="w-5 h-5 rounded-full bg-emerald-500 text-slate-950 font-bold flex items-center justify-center shrink-0 text-[11px]">4</span>
+                        <p>Menganalisis model <strong>pembelajaran berbasis proyek</strong> (<em>Project-Based Learning / PjBL</em>).</p>
+                    </div>
+                    <div class="flex items-start gap-2.5 bg-white/5 p-3 rounded-xl border border-white/10 sm:col-span-2 lg:col-span-2">
+                        <span class="w-5 h-5 rounded-full bg-amber-400 text-slate-950 font-bold flex items-center justify-center shrink-0 text-[11px]">5</span>
+                        <p>Mengkaji penerapan <strong>pembelajaran kooperatif</strong> (<em>Cooperative Learning</em>) beserta struktur interdependensi positif di ruang kelas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sticky Navigation Tabs -->
+    <div class="bg-white border-b border-slate-200 sticky top-16 z-40 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex overflow-x-auto space-x-6">
+            <button onclick="switchTab('modul1')" id="tab-modul1" class="nav-tab tab-active py-4 text-xs sm:text-sm whitespace-nowrap transition focus:outline-none">
+                <i class="fa-solid fa-brain mr-1.5"></i> 1. Kognitif Sosial & Bandura (Indikator 1 & 2)
+            </button>
+            <button onclick="switchTab('modul2')" id="tab-modul2" class="nav-tab text-slate-500 hover:text-slate-800 py-4 text-xs sm:text-sm font-medium whitespace-nowrap transition focus:outline-none">
+                <i class="fa-solid fa-earth-asia mr-1.5"></i> 2. Pembelajaran Kontekstual (Indikator 3)
+            </button>
+            <button onclick="switchTab('modul3')" id="tab-modul3" class="nav-tab text-slate-500 hover:text-slate-800 py-4 text-xs sm:text-sm font-medium whitespace-nowrap transition focus:outline-none">
+                <i class="fa-solid fa-diagram-project mr-1.5"></i> 3. Berbasis Proyek / PjBL (Indikator 4)
+            </button>
+            <button onclick="switchTab('modul4')" id="tab-modul4" class="nav-tab text-slate-500 hover:text-slate-800 py-4 text-xs sm:text-sm font-medium whitespace-nowrap transition focus:outline-none">
+                <i class="fa-solid fa-people-group mr-1.5"></i> 4. Pembelajaran Kooperatif (Indikator 5)
+            </button>
+            <button onclick="switchTab('evaluasi')" id="tab-evaluasi" class="nav-tab text-slate-500 hover:text-slate-800 py-4 text-xs sm:text-sm font-medium whitespace-nowrap transition focus:outline-none">
+                <i class="fa-solid fa-pen-to-square mr-1.5"></i> 5. Kuis & Lembar Kerja Analisis
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full">
+
+        <!-- MODUL 1: PROSES KOGNITIF SOSIAL & HUBUNGAN OBSERVATIONAL LEARNING, SELF-EFFICACY, SELF-REGULATION -->
+        <section id="modul1" class="tab-panel space-y-8">
+            <!-- Section 1.1: Proses Kognitif Sosial (Triadic Reciprocal Causation) -->
+            <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+                <div class="border-b border-slate-100 pb-4">
+                    <span class="text-xs font-bold text-edu-700 bg-edu-50 px-3 py-1 rounded-full">Indikator 2 • Teori Kognitif Sosial (Albert Bandura)</span>
+                    <h3 class="text-xl font-bold text-slate-900 mt-2">Proses Kognitif Sosial dalam Pembelajaran: <em>Triadic Reciprocal Causation</em></h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                        Menurut Albert Bandura, pembelajaran manusia tidak terjadi dalam ruang hampa, melainkan merupakan hasil interaksi timbal balik yang dinamis antara tiga determinan utama. Klik setiap determinan di bawah untuk mengkaji perannya dalam kelas abad ke-21:
+                    </p>
+                </div>
+
+                <!-- Interactive Triad Explorer -->
+                <div class="grid md:grid-cols-3 gap-4">
+                    <button onclick="selectTriad('person')" id="triad-btn-person" class="triad-btn subcard-active text-left p-5 rounded-2xl border-2 border-slate-200 transition space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="w-9 h-9 rounded-xl bg-edu-600 text-white flex items-center justify-center"><i class="fa-solid fa-user-check"></i></span>
+                            <span class="text-[11px] font-bold uppercase text-edu-700">Faktor Personal (P)</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-base">Kognisi, Afeksi & <em>Self-Efficacy</em></h4>
+                        <p class="text-xs text-slate-600">Keyakinan diri, ekspektasi hasil, tujuan belajar, pengetahuan awal, dan metakognisi siswa.</p>
+                    </button>
+
+                    <button onclick="selectTriad('behavior')" id="triad-btn-behavior" class="triad-btn text-left p-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 transition space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center"><i class="fa-solid fa-person-running"></i></span>
+                            <span class="text-[11px] font-bold uppercase text-emerald-700">Faktor Perilaku (B)</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-base">Tindakan & Strategi Belajar</h4>
+                        <p class="text-xs text-slate-600">Ketekunan mengerjakan tugas, pemilihan strategi pemecahan masalah, dan partisipasi aktif.</p>
+                    </button>
+
+                    <button onclick="selectTriad('environment')" id="triad-btn-environment" class="triad-btn text-left p-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 transition space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="w-9 h-9 rounded-xl bg-amber-600 text-white flex items-center justify-center"><i class="fa-solid fa-school"></i></span>
+                            <span class="text-[11px] font-bold uppercase text-amber-700">Faktor Lingkungan (E)</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-base">Model Sosial & Ekosistem Kelas</h4>
+                        <p class="text-xs text-slate-600">Keteladanan guru/teman sebaya, umpan balik konstruktif, iklim kolaborasi, dan sumber digital.</p>
+                    </button>
+                </div>
+
+                <!-- Triad Dynamic Output Box -->
+                <div id="triad-detail" class="bg-slate-900 text-white p-6 rounded-2xl space-y-2">
+                    <h5 class="text-sm font-bold text-sky-400 flex items-center gap-2">
+                        <i class="fa-solid fa-arrows-spin"></i> Analisis Interaksi Timbal Balik: Faktor Personal (P) ↔ Perilaku & Lingkungan
+                    </h5>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        <strong>P → B:</strong> Siswa dengan <em>self-efficacy</em> tinggi (Personal) akan memilih tugas proyek yang menantang dan bertahan saat menemui kesulitan (Perilaku).<br>
+                        <strong>E → P:</strong> Umpan balik positif dan pemodelan strategi dari guru (Lingkungan) meningkatkan rasa percaya diri akademik siswa (Personal).
+                    </p>
+                </div>
+            </div>
+
+            <!-- Section 1.2: Model Hubungan Observational Learning, Self-Efficacy, dan Self-Regulation -->
+            <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+                <div class="border-b border-slate-100 pb-4">
+                    <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">Indikator 1 • Dinamika Kemandirian Belajar</span>
+                    <h3 class="text-xl font-bold text-slate-900 mt-2">Model Hubungan: <em>Observational Learning</em>, <em>Self-Efficacy</em>, dan <em>Self-Regulation</em></h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                        Ketiga konstruk ini membentuk siklus pembelajaran mandiri yang esensial bagi pembelajar abad ke-21:
+                    </p>
+                </div>
+
+                <!-- 3-Stage Flow Cards -->
+                <div class="grid lg:grid-cols-3 gap-6 items-stretch">
+                    <!-- 1. Observational Learning -->
+                    <div class="p-6 rounded-2xl bg-edu-50/60 border border-edu-200 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="bg-edu-600 text-white text-xs font-bold px-3 py-1 rounded-full">Tahap 1: Input Sosial</span>
+                                <i class="fa-solid fa-eye text-edu-600 text-xl"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-lg"><em>Observational Learning</em> (Pemodelan)</h4>
+                            <p class="text-xs text-slate-700 leading-relaxed">
+                                Siswa mengamati cara model (guru, pakar, atau teman sebaya) berpikir dan memecahkan masalah (<em>cognitive modeling</em>) melalui 4 sub-proses:
+                            </p>
+                            <ul class="text-xs text-slate-700 space-y-1.5 bg-white p-3.5 rounded-xl border border-edu-100">
+                                <li><strong>1. Attention (Perhatian):</strong> Memfokuskan perhatian pada fitur kunci perilaku model.</li>
+                                <li><strong>2. Retention (Retensi):</strong> Mengkodekan informasi secara simbolik dalam memori.</li>
+                                <li><strong>3. Production (Produksi):</strong> Menerjemahkan representasi mental menjadi tindakan nyata.</li>
+                                <li><strong>4. Motivation (Motivasi):</strong> Dorongan mempraktikkan perilaku karena melihat konsekuensi positif.</li>
+                            </ul>
+                        </div>
+                        <div class="text-xs font-semibold text-edu-800 bg-edu-100/80 p-3 rounded-xl">
+                            <i class="fa-solid fa-arrow-right mr-1"></i> <strong>Dampak:</strong> Membentuk <em>Vicarious Experience</em> (pengalaman tak langsung) yang memicu keyakinan diri.
+                        </div>
+                    </div>
+
+                    <!-- 2. Self-Efficacy -->
+                    <div class="p-6 rounded-2xl bg-emerald-50/60 border border-emerald-200 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full">Tahap 2: Jembatan Kognitif</span>
+                                <i class="fa-solid fa-bolt text-emerald-600 text-xl"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-lg"><em>Self-Efficacy</em> (Efikasi Diri)</h4>
+                            <p class="text-xs text-slate-700 leading-relaxed">
+                                Keyakinan individu terhadap kapasitas dirinya untuk mengorganisasi dan mengeksekusi tindakan guna mencapai target tertentu. Dibentuk oleh 4 sumber:
+                            </p>
+                            <ul class="text-xs text-slate-700 space-y-1.5 bg-white p-3.5 rounded-xl border border-emerald-100">
+                                <li><strong>1. Mastery Experiences:</strong> Pengalaman keberhasilan nyata sebelumnya (sumber terkuat).</li>
+                                <li><strong>2. Vicarious Experiences:</strong> Melihat teman yang setara berhasil melalui <em>observational learning</em>.</li>
+                                <li><strong>3. Social Persuasion:</strong> Umpan balik verbal dan dorongan realistis dari pendidik.</li>
+                                <li><strong>4. Physiological States:</strong> Pengelolaan kecemasan dan emosi saat menghadapi tantangan.</li>
+                            </ul>
+                        </div>
+                        <div class="text-xs font-semibold text-emerald-900 bg-emerald-100/80 p-3 rounded-xl">
+                            <i class="fa-solid fa-arrow-right mr-1"></i> <strong>Dampak:</strong> Efikasi diri tinggi mendorong siswa mengambil kendali atas regulasi belajarnya sendiri.
+                        </div>
+                    </div>
+
+                    <!-- 3. Self-Regulation -->
+                    <div class="p-6 rounded-2xl bg-amber-50/60 border border-amber-200 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="bg-amber-600 text-white text-xs font-bold px-3 py-1 rounded-full">Tahap 3: Otonomi Belajar</span>
+                                <i class="fa-solid fa-sliders text-amber-600 text-xl"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-lg"><em>Self-Regulation</em> (Regulasi Diri)</h4>
+                            <p class="text-xs text-slate-700 leading-relaxed">
+                                Proses siklus aktif di mana pembelajar mengelola pikiran, perasaan, dan tindakannya secara sistematis (Siklus Zimmerman):
+                            </p>
+                            <ul class="text-xs text-slate-700 space-y-1.5 bg-white p-3.5 rounded-xl border border-amber-100">
+                                <li><strong>1. Forethought (Perencanaan):</strong> Analisis tugas, penetapan tujuan, dan perencanaan strategi.</li>
+                                <li><strong>2. Performance (Pelaksanaan):</strong> Kontrol diri, fokus perhatian, dan pemantauan mandiri (<em>self-monitoring</em>).</li>
+                                <li><strong>3. Self-Reflection (Refleksi Diri):</strong> Evaluasi hasil terhadap standar, atribusi kausal, dan adaptasi strategi berikutnya.</li>
+                            </ul>
+                        </div>
+                        <div class="text-xs font-semibold text-amber-900 bg-amber-100/80 p-3 rounded-xl">
+                            <i class="fa-solid fa-rotate mr-1"></i> <strong>Siklus Berulang:</strong> Refleksi keberhasilan kembali memperkuat <em>Self-Efficacy</em> pada siklus berikutnya!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODUL 2: MODEL PEMBELAJARAN KONTEKSTUAL (CTL) -->
+        <section id="modul2" class="tab-panel hidden space-y-8">
+            <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+                <div class="border-b border-slate-100 pb-4">
+                    <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">Indikator 3 • Contextual Teaching and Learning (CTL)</span>
+                    <h3 class="text-xl font-bold text-slate-900 mt-2">Analisis Model Pembelajaran Kontekstual (CTL)</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                        <strong>CTL</strong> adalah konsep belajar yang membantu pendidik mengaitkan antara materi yang diajarkan dengan situasi dunia nyata peserta didik dan mendorong peserta didik membuat hubungan antara pengetahuan yang dimilikinya dengan penerapannya dalam kehidupan mereka sebagai anggota keluarga, warga negara, dan pekerja.
+                    </p>
+                </div>
+
+                <!-- 7 Pilar Utama CTL -->
+                <div>
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4">Tujuh Komponen Utama Pembelajaran Kontekstual</h4>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                            <span class="text-xs font-extrabold text-edu-600">01. Constructivism</span>
+                            <h5 class="font-bold text-slate-900 text-sm">Konstruktivisme</h5>
+                            <p class="text-xs text-slate-600">Pengetahuan dibangun sedikit demi sedikit oleh siswa melalui pengalaman nyata, bukan sekadar menghafal fakta.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                            <span class="text-xs font-extrabold text-edu-600">02. Inquiry</span>
+                            <h5 class="font-bold text-slate-900 text-sm">Menemukan</h5>
+                            <p class="text-xs text-slate-600">Siklus observasi, bertanya, mengajukan dugaan (hipotesis), pengumpulan data, dan penyimpulan mandiri.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                            <span class="text-xs font-extrabold text-edu-600">03. Questioning</span>
+                            <h5 class="font-bold text-slate-900 text-sm">Bertanya</h5>
+                            <p class="text-xs text-slate-600">Alat untuk menggali informasi, mengecek pemahaman siswa, dan membangkitkan respons berpikir kritis.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                            <span class="text-xs font-extrabold text-edu-600">04. Learning Community</span>
+                            <h5 class="font-bold text-slate-900 text-sm">Masyarakat Belajar</h5>
+                            <p class="text-xs text-slate-600">Hasil belajar diperoleh dari kerja sama dengan orang lain, kelompok heterogen, dan mendatangkan praktisi/ahli.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                            <span class="text-xs font-extrabold text-emerald-600">05. Modeling</span>
+                            <h5 class="font-bold text-slate-900 text-sm">Pemodelan</h5>
+                            <p class="text-xs text-slate-600">Menghadirkan model yang dapat ditiru (guru, siswa berprestasi, atau video/simulasi pakar) sebelum siswa berlatih.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                            <span class="text-xs font-extrabold text-emerald-600">06. Reflection</span>
+                            <h5 class="font-bold text-slate-900 text-sm">Refleksi</h5>
+                            <p class="text-xs text-slate-600">Cara berpikir ke belakang tentang apa yang baru dipelajari dan mengendapkannya sebagai struktur pengetahuan baru.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 sm:col-span-2">
+                            <span class="text-xs font-extrabold text-emerald-600">07. Authentic Assessment</span>
+                            <h5 class="font-bold text-slate-900 text-sm">Penilaian Autentik</h5>
+                            <p class="text-xs text-slate-600">Mengukur pengetahuan dan keterampilan nyata siswa melalui kinerja (<em>performance</em>), portofolio, produk, dan jurnal, bukan hanya tes pilihan ganda.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Karakteristik CTL vs Tradisional -->
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-slate-900 text-white">
+                                <th class="p-3.5 font-bold">Aspek Pedagogis</th>
+                                <th class="p-3.5 font-bold text-emerald-300">Pendekatan Kontekstual (CTL)</th>
+                                <th class="p-3.5 font-bold text-slate-400">Pendekatan Tradisional</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 bg-white">
+                            <tr>
+                                <td class="p-3.5 font-bold text-slate-900">Kebermaknaan Materi</td>
+                                <td class="p-3.5 text-slate-700">Materi dikaitkan langsung dengan pengalaman riil, isu sosial, dan kebutuhan karier siswa.</td>
+                                <td class="p-3.5 text-slate-500">Materi bersifat abstrak, teoretis, dan terpisah dari realitas keseharian siswa.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3.5 font-bold text-slate-900">Peran Siswa</td>
+                                <td class="p-3.5 text-slate-700">Subjek aktif yang menyelidiki, menalar, dan menghubungkan konsep lintas disiplin.</td>
+                                <td class="p-3.5 text-slate-500">Penerima pasif yang mencatat dan menghafal informasi dari ceramah guru.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3.5 font-bold text-slate-900">Indikator Keberhasilan</td>
+                                <td class="p-3.5 text-slate-700">Kemampuan memecahkan masalah nyata dan mentransfer konsep ke situasi baru.</td>
+                                <td class="p-3.5 text-slate-500">Skor ujian tertulis atau ketepatan mengulang definisi buku teks.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODUL 3: MODEL PEMBELAJARAN BERBASIS PROYEK (PjBL) -->
+        <section id="modul3" class="tab-panel hidden space-y-8">
+            <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+                <div class="border-b border-slate-100 pb-4">
+                    <span class="text-xs font-bold text-edu-700 bg-edu-50 px-3 py-1 rounded-full">Indikator 4 • Project-Based Learning (PjBL)</span>
+                    <h3 class="text-xl font-bold text-slate-900 mt-2">Analisis Model Pembelajaran Berbasis Proyek (PjBL)</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                        <strong>PjBL</strong> adalah model pembelajaran inovatif yang mengorganisasi belajar di sekitar proyek-proyek kompleks berbasis pertanyaan atau masalah menantang, melibatkan siswa dalam desain, pemecahan masalah, pengambilan keputusan, serta menghasilkan produk atau presentasi autentik dalam jangka waktu tertentu.
+                    </p>
+                </div>
+
+                <!-- Karakteristik Inti PjBL (Gold Standard PBL - Buck Institute) -->
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="p-5 rounded-2xl bg-indigo-50/60 border border-indigo-100 space-y-2">
+                        <h4 class="font-bold text-indigo-950 text-sm flex items-center gap-2"><i class="fa-solid fa-circle-question text-indigo-600"></i> 1. Challenging Problem / Question</h4>
+                        <p class="text-xs text-slate-700">Proyek dibingkai oleh masalah bermakna yang akan dipecahkan atau pertanyaan pemantik yang menantang pada tingkat kesulitan yang tepat.</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-indigo-50/60 border border-indigo-100 space-y-2">
+                        <h4 class="font-bold text-indigo-950 text-sm flex items-center gap-2"><i class="fa-solid fa-magnifying-glass text-indigo-600"></i> 2. Sustained Inquiry</h4>
+                        <p class="text-xs text-slate-700">Siswa terlibat dalam proses mengajukan pertanyaan secara berkelanjutan, mencari sumber daya, dan menerapkan informasi.</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-indigo-50/60 border border-indigo-100 space-y-2">
+                        <h4 class="font-bold text-indigo-950 text-sm flex items-center gap-2"><i class="fa-solid fa-globe text-indigo-600"></i> 3. Authenticity</h4>
+                        <p class="text-xs text-slate-700">Proyek melibatkan konteks, tugas, alat, standar kualitas, atau dampak nyata di dunia luar sekolah/kampus.</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-teal-50/60 border border-teal-100 space-y-2">
+                        <h4 class="font-bold text-teal-950 text-sm flex items-center gap-2"><i class="fa-solid fa-hand-pointer text-teal-600"></i> 4. Student Voice & Choice</h4>
+                        <p class="text-xs text-slate-700">Siswa membuat keputusan mengenai proyek, termasuk bagaimana mereka bekerja dan produk apa yang mereka ciptakan.</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-teal-50/60 border border-teal-100 space-y-2">
+                        <h4 class="font-bold text-teal-950 text-sm flex items-center gap-2"><i class="fa-solid fa-comments text-teal-600"></i> 5. Critique & Revision</h4>
+                        <p class="text-xs text-slate-700">Siswa memberi, menerima, dan menerapkan umpan balik untuk memperbaiki proses dan produk mereka secara berulang.</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-teal-50/60 border border-teal-100 space-y-2">
+                        <h4 class="font-bold text-teal-950 text-sm flex items-center gap-2"><i class="fa-solid fa-bullhorn text-teal-600"></i> 6. Public Product</h4>
+                        <p class="text-xs text-slate-700">Siswa memublikasikan karya proyek mereka dengan mempresentasikan atau menampilkannya kepada audiens di luar kelas.</p>
+                    </div>
+                </div>
+
+                <!-- Sintaks 6 Langkah PjBL -->
+                <div class="bg-slate-900 text-white p-6 rounded-2xl space-y-4">
+                    <h4 class="font-bold text-base text-sky-400 flex items-center gap-2">
+                        <i class="fa-solid fa-list-check"></i> Sintaks Operasional 6 Fase PjBL
+                    </h4>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+                        <div class="bg-white/5 border border-white/10 p-3.5 rounded-xl">
+                            <span class="text-amber-400 font-bold block mb-1">Fase 1: Pertanyaan Mendasar</span>
+                            <p class="text-slate-300">Menentukan tema/topik proyek melalui pertanyaan esensial yang memicu investigasi mendalam.</p>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 p-3.5 rounded-xl">
+                            <span class="text-amber-400 font-bold block mb-1">Fase 2: Mendesain Perencanaan Proyek</span>
+                            <p class="text-slate-300">Kolaborasi pendidik & siswa menyusun aturan main, pemilihan aktivitas, alat, dan spesifikasi produk.</p>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 p-3.5 rounded-xl">
+                            <span class="text-amber-400 font-bold block mb-1">Fase 3: Menyusun Jadwal (Timeline)</span>
+                            <p class="text-slate-300">Menyepakati lini masa penyelesaian proyek, tenggat waktu tahapan (<em>milestones</em>), dan pembagian tugas tim.</p>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 p-3.5 rounded-xl">
+                            <span class="text-emerald-400 font-bold block mb-1">Fase 4: Memonitor Keaktifan & Kemajuan</span>
+                            <p class="text-slate-300">Pendidik bertindak sebagai mentor yang memfasilitasi, memantau progres, dan memberi <em>scaffolding</em>.</p>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 p-3.5 rounded-xl">
+                            <span class="text-emerald-400 font-bold block mb-1">Fase 5: Menguji Hasil (Presentasi Publik)</span>
+                            <p class="text-slate-300">Mengukur ketercapaian standar kompetensi melalui pameran produk, demonstrasi purwarupa, atau sidang proyek.</p>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 p-3.5 rounded-xl">
+                            <span class="text-emerald-400 font-bold block mb-1">Fase 6: Evaluasi Pengalaman Belajar</span>
+                            <p class="text-slate-300">Refleksi individu dan kelompok atas kendala, temuan, serta pengembangan keterampilan kolaborasi.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODUL 4: PENERAPAN PEMBELAJARAN KOOPERATIF -->
+        <section id="modul4" class="tab-panel hidden space-y-8">
+            <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+                <div class="border-b border-slate-100 pb-4">
+                    <span class="text-xs font-bold text-amber-700 bg-amber-50 px-3 py-1 rounded-full">Indikator 5 • Cooperative Learning (Johnson & Johnson; Slavin)</span>
+                    <h3 class="text-xl font-bold text-slate-900 mt-2">Kajian Penerapan Pembelajaran Kooperatif</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                        Pembelajaran kooperatif bukan sekadar "kerja kelompok biasa" (di mana satu siswa mengerjakan semua tugas sementara yang lain pasif). Pembelajaran kooperatif menuntut struktur khusus agar setiap anggota kelompok saling bergantung secara positif untuk mencapai tujuan bersama.
+                    </p>
+                </div>
+
+                <!-- 5 Unsur Dasar Pembelajaran Kooperatif (Johnson & Johnson - PIGS Face) -->
+                <div>
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4">5 Unsur Esensial Pembelajaran Kooperatif (PIGS-F)</h4>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                        <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 space-y-1.5">
+                            <span class="font-extrabold text-amber-800 text-xs block">1. Positive Interdependence</span>
+                            <h5 class="font-bold text-slate-900 text-sm">Ketergantungan Positif</h5>
+                            <p class="text-xs text-slate-600">"Tenggelam atau berenang bersama." Keberhasilan satu anggota menentukan keberhasilan seluruh tim.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 space-y-1.5">
+                            <span class="font-extrabold text-amber-800 text-xs block">2. Individual Accountability</span>
+                            <h5 class="font-bold text-slate-900 text-sm">Akuntabilitas Individu</h5>
+                            <p class="text-xs text-slate-600">Setiap anggota wajib menguasai materi dan dievaluasi secara individual agar tidak ada <em>free-rider</em>.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 space-y-1.5">
+                            <span class="font-extrabold text-amber-800 text-xs block">3. Promotive Interaction</span>
+                            <h5 class="font-bold text-slate-900 text-sm">Interaksi Tatap Muka</h5>
+                            <p class="text-xs text-slate-600">Siswa saling membantu, menjelaskan konsep secara lisan, dan menyemangati rekan satu kelompok.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 space-y-1.5">
+                            <span class="font-extrabold text-amber-800 text-xs block">4. Social Skills</span>
+                            <h5 class="font-bold text-slate-900 text-sm">Keterampilan Interpersonal</h5>
+                            <p class="text-xs text-slate-600">Kepemimpinan, pengambilan keputusan, membangun kepercayaan, komunikasi efektif, dan manajemen konflik.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 space-y-1.5 sm:col-span-2 lg:col-span-1">
+                            <span class="font-extrabold text-amber-800 text-xs block">5. Group Processing</span>
+                            <h5 class="font-bold text-slate-900 text-sm">Pemrosesan Kelompok</h5>
+                            <p class="text-xs text-slate-600">Tim merefleksikan tindakan mana yang membantu dan apa yang perlu diperbaiki dalam kerja sama mereka.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ragam Teknik Pembelajaran Kooperatif -->
+                <div class="space-y-3">
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-slate-500">Perbandingan Teknik Pembelajaran Kooperatif Populer</h4>
+                    <div class="overflow-x-auto rounded-xl border border-slate-200">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-slate-900 text-white">
+                                    <th class="p-3.5 font-bold">Model / Teknik</th>
+                                    <th class="p-3.5 font-bold">Mekanisme Penerapan</th>
+                                    <th class="p-3.5 font-bold">Keunggulan Utama Abad ke-21</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 bg-white">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-edu-800">Jigsaw (Aronson)</td>
+                                    <td class="p-3.5 text-slate-600">Siswa dibagi ke "kelompok asal", lalu berkumpul di "kelompok ahli" untuk mendalami sub-topik tertentu sebelum kembali mengajarkannya ke kelompok asal.</td>
+                                    <td class="p-3.5 text-slate-700">Mencegah dominasi satu siswa; melatih komunikasi dan tanggung jawab ahli.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-emerald-800">STAD (Slavin)</td>
+                                    <td class="p-3.5 text-slate-600">Presentasi kelas, belajar dalam tim heterogen (4–5 orang), kuis individual, dan skor peningkatan individu (<em>improvement points</em>).</td>
+                                    <td class="p-3.5 text-slate-700">Memotivasi semua level kemampuan karena skor tim bergantung pada peningkatan tiap individu.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-amber-800">Think-Pair-Share (Lyman)</td>
+                                    <td class="p-3.5 text-slate-600">Siswa berpikir mandiri (<em>Think</em>), berdiskusi berpasangan (<em>Pair</em>), lalu membagikan sintesisnya ke seluruh kelas (<em>Share</em>).</td>
+                                    <td class="p-3.5 text-slate-700">Meningkatkan waktu tunggu berpikir (<em>wait-time</em>) dan partisipasi siswa pemalu.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-indigo-800">Group Investigation (Sharan)</td>
+                                    <td class="p-3.5 text-slate-600">Kelompok memilih sub-topik penyelidikan, merencanakan investigasi, menganalisis temuan, dan mempresentasikan laporan akhir.</td>
+                                    <td class="p-3.5 text-slate-700">Menumbuhkan otonomi inkuiri kolaboratif dan pemikiran tingkat tinggi (HOTS).</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODUL 5: KUIS INTERAKTIF & LEMBAR KERJA ANALISIS -->
+        <section id="evaluasi" class="tab-panel hidden space-y-8">
+            <!-- Interactive Self-Assessment Quiz -->
+            <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+                <div class="border-b border-slate-100 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-bold text-edu-700 bg-edu-50 px-3 py-1 rounded-full">Uji Pemahaman Konsep</span>
+                        <h3 class="text-xl font-bold text-slate-900 mt-2">Kuis Diagnostik Pembelajaran Inovatif Abad ke-21</h3>
+                    </div>
+                    <span id="quiz-score-badge" class="bg-slate-100 text-slate-700 text-xs font-bold px-3.5 py-2 rounded-xl self-start">
+                        Skor Anda: Belum Dinilai
+                    </span>
+                </div>
+
+                <div class="space-y-6 text-xs sm:text-sm" id="quiz-container">
+                    <!-- Q1 -->
+                    <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+                        <p class="font-bold text-slate-900">1. Dalam teori kognitif sosial Bandura, ketika seorang mahasiswa melihat temannya yang memiliki kemampuan setara berhasil mempresentasikan proyek dengan baik sehingga ia yakin dirinya juga mampu melakukannya, sumber <em>self-efficacy</em> apakah yang bekerja?</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-2.5 cursor-pointer"><input type="radio" name="q1" value="a" class="accent-edu-600"> <span>A. Mastery Experiences (Pengalaman keberhasilan langsung)</span></label>
+                            <label class="flex items-center gap-2.5 cursor-pointer"><input type="radio" name="q1" value="b" class="accent-edu-600"> <span>B. Vicarious Experiences (Pengalaman melalui pemodelan/observasi)</span></label>
+                            <label class="flex items-center gap-2.5 cursor-pointer"><input type="radio" name="q1" value="c" class="accent-edu-600"> <span>C. Social Persuasion (Persuasi verbal)</span></label>
+                        </div>
+                        <p id="fb-q1" class="hidden text-xs p-2.5 rounded-lg"></p>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+                        <p class="font-bold text-slate-900">2. Manakah perbedaan mendasar antara Pembelajaran Kooperatif (Cooperative Learning) dengan kerja kelompok tradisional?</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-2.5 cursor-pointer"><input type="radio" name="q2" value="a" class="accent-edu-600"> <span>A. Pembelajaran kooperatif menggunakan kelompok yang homogen berdasarkan nilai ujian</span></label>
+                            <label class="flex items-center gap-2.5 cursor-pointer"><input type="radio" name="q2" value="b" class="accent-edu-600"> <span>B. Adanya struktur Positive Interdependence dan Individual Accountability agar tidak ada anggota pasif</span></label>
+                            <label class="flex items-center gap-2.5 cursor-pointer"><input type="radio" name="q2" value="c" class="accent-edu-600"> <span>C. Penilaian hanya diambil dari nilai satu perwakilan ketua kelompok saja</span></label>
+                        </div>
+                        <p id="fb-q2" class="hidden text-xs p-2.5 rounded-lg"></p>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+                        <p class="font-bold text-slate-900">3. Komponen dalam Contextual Teaching and Learning (CTL) yang menekankan pada penilaian proses dan kinerja nyata siswa (portofolio, demonstrasi, produk) dibandingkan tes pilihan ganda adalah...</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-2.5 cursor-pointer"><input type="radio" name="q3" value="a" class="accent-edu-600"> <span>A. Authentic Assessment</span></label>
+                            <label class="flex items-center gap-2.5 cursor-pointer"><input type="radio" name="q3" value="b" class="accent-edu-600"> <span>B. Learning Community</span></label>
+                            <label class="flex items-center gap-2.5 cursor-pointer"><input type="radio" name="q3" value="c" class="accent-edu-600"> <span>C. Questioning</span></label>
+                        </div>
+                        <p id="fb-q3" class="hidden text-xs p-2.5 rounded-lg"></p>
+                    </div>
+                </div>
+
+                <button onclick="checkQuiz()" class="bg-edu-600 hover:bg-edu-700 text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-xl transition shadow">
+                    Periksa Jawaban Kuis
+                </button>
+            </div>
+
+            <!-- Lembar Kerja Analisis Mahasiswa -->
+            <div class="bg-slate-900 text-white p-6 sm:p-8 rounded-2xl space-y-5">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+                    <div>
+                        <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Lembar Kerja Terstruktur</span>
+                        <h3 class="text-xl font-bold mt-1">Matriks Analisis Model Pembelajaran Inovatif Abad ke-21</h3>
+                        <p class="text-xs text-slate-300 mt-1">Susun analisis Anda terkait kelima indikator capaian pembelajaran, lalu unduh hasilnya dalam format teks (.txt).</p>
+                    </div>
+                    <button onclick="downloadAnalysis()" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold text-xs px-4 py-2.5 rounded-xl transition flex items-center gap-2 self-start">
+                        <i class="fa-solid fa-download"></i> Unduh Hasil Analisis (.TXT)
+                    </button>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4 text-xs">
+                    <input type="text" id="mhs-identity" placeholder="Nama Lengkap & NIM Mahasiswa" class="bg-slate-800 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-sky-400">
+                    <input type="text" id="mhs-topic" placeholder="Mata Pelajaran / Bidang Studi Pilihan Analisis" class="bg-slate-800 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-sky-400">
+                </div>
+
+                <div class="space-y-3 text-xs sm:text-sm">
+                    <div>
+                        <label class="block text-xs font-bold text-sky-300 mb-1">1. Analisis Kognitif Sosial (Hubungan Observational Learning, Self-Efficacy, & Self-Regulation):</label>
+                        <textarea id="ans-1" rows="3" placeholder="Jelaskan bagaimana guru memodelkan pemecahan masalah untuk membangun efikasi diri dan regulasi diri siswa..." class="w-full bg-slate-800 border border-slate-700 rounded-xl p-3 text-slate-100 focus:outline-none focus:border-sky-400"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-emerald-300 mb-1">2. Komparasi Implementasi Model Inovatif (CTL vs. PjBL vs. Kooperatif):</label>
+                        <textarea id="ans-2" rows="4" placeholder="Analisislah kapan model CTL, PjBL, atau Kooperatif (misal Jigsaw/STAD) paling tepat digunakan beserta karakteristik abad ke-21 (4C) yang dikembangkan..." class="w-full bg-slate-800 border border-slate-700 rounded-xl p-3 text-slate-100 focus:outline-none focus:border-emerald-400"></textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500 mt-10">
+        <p>© 2026 Mata Kuliah Teori Belajar dan Pembelajaran • Karakteristik Model Pembelajaran Inovatif Abad ke-21</p>
+    </footer>
+
+    <!-- Interactive Script -->
+    <script>
+        // Tab Navigation
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.querySelectorAll('.nav-tab').forEach(t => {
+                t.classList.remove('tab-active');
+                t.classList.add('text-slate-500', 'font-medium');
+            });
+
+            document.getElementById(tabId).classList.remove('hidden');
+            const activeTab = document.getElementById('tab-' + tabId);
+            activeTab.classList.add('tab-active');
+            activeTab.classList.remove('text-slate-500', 'font-medium');
+            window.scrollTo({ top: 180, behavior: 'smooth' });
+        }
+
+        // Triad Reciprocal Causation Explorer
+        function selectTriad(type) {
+            document.querySelectorAll('.triad-btn').forEach(btn => {
+                btn.classList.remove('subcard-active');
+                btn.classList.add('bg-white');
+            });
+            const activeBtn = document.getElementById('triad-btn-' + type);
+            activeBtn.classList.add('subcard-active');
+            activeBtn.classList.remove('bg-white');
+
+            const detailBox = document.getElementById('triad-detail');
+            const contentMap = {
+                person: {
+                    title: 'Analisis Interaksi Timbal Balik: Faktor Personal (P) ↔ Perilaku & Lingkungan',
+                    body: '<strong>P → B:</strong> Siswa dengan <em>self-efficacy</em> tinggi (Personal) akan memilih tugas proyek yang menantang dan bertahan saat menemui kesulitan (Perilaku).<br><strong>E → P:</strong> Umpan balik positif dan pemodelan strategi dari guru (Lingkungan) meningkatkan rasa percaya diri akademik siswa (Personal).'
+                },
+                behavior: {
+                    title: 'Analisis Interaksi Timbal Balik: Faktor Perilaku (B) ↔ Personal & Lingkungan',
+                    body: '<strong>B → E:</strong> Keaktifan siswa mengajukan pertanyaan kritis dalam diskusi kooperatif (Perilaku) mengubah suasana kelas menjadi lebih kolaboratif dan dinamis (Lingkungan).<br><strong>B → P:</strong> Keberhasilan menyelesaikan langkah proyek (Perilaku) memperkuat keyakinan kemampuan diri atau <em>mastery experience</em> (Personal).'
+                },
+                environment: {
+                    title: 'Analisis Interaksi Timbal Balik: Faktor Lingkungan (E) ↔ Personal & Perilaku',
+                    body: '<strong>E → B:</strong> Desain pembelajaran kontekstual (CTL) dan penyediaan sumber belajar digital (Lingkungan) memicu perilaku eksplorasi dan inkuiri aktif siswa (Perilaku).<br><strong>P → E:</strong> Ekspektasi dan minat belajar siswa (Personal) memengaruhi bagaimana siswa memilih teman diskusi dan sumber informasi di lingkungannya.'
+                }
+            };
+
+            detailBox.innerHTML = `
+                <h5 class="text-sm font-bold text-sky-400 flex items-center gap-2">
+                    <i class="fa-solid fa-arrows-spin"></i> ${contentMap[type].title}
+                </h5>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${contentMap[type].body}</p>
+            `;
+        }
+
+        // Diagnostic Quiz Checker
+        function checkQuiz() {
+            const answers = { q1: 'b', q2: 'b', q3: 'a' };
+            const explanations = {
+                q1: 'Tepat! Melihat rekan sebaya yang setara berhasil merupakan Vicarious Experience melalui proses Observational Learning.',
+                q2: 'Tepat! Ketergantungan positif (Positive Interdependence) dan akuntabilitas individu membedakan Cooperative Learning dari kerja kelompok biasa.',
+                q3: 'Tepat! Authentic Assessment menilai kemampuan nyata siswa dalam konteks dunia sesungguhnya.'
+            };
+
+            let score = 0;
+            Object.keys(answers).forEach(q => {
+                const selected = document.querySelector(`input[name="${q}"]:checked`);
+                const fb = document.getElementById('fb-' + q);
+                fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-rose-100', 'text-rose-900');
+
+                if (selected && selected.value === answers[q]) {
+                    score++;
+                    fb.classList.add('bg-emerald-100', 'text-emerald-900');
+                    fb.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> ${explanations[q]}`;
+                } else {
+                    fb.classList.add('bg-rose-100', 'text-rose-900');
+                    fb.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i> Kurang tepat. ${explanations[q]}`;
+                }
+            });
+
+            const finalScore = Math.round((score / 3) * 100);
+            const badge = document.getElementById('quiz-score-badge');
+            badge.innerText = `Skor Anda: ${finalScore}/100 (${score}/3 Benar)`;
+            badge.className = finalScore === 100 
+                ? 'bg-emerald-100 text-emerald-800 text-xs font-bold px-3.5 py-2 rounded-xl self-start'
+                : 'bg-amber-100 text-amber-800 text-xs font-bold px-3.5 py-2 rounded-xl self-start';
+        }
+
+        // Toast Helper
+        function showToast(msg) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-5 right-5 bg-slate-900 text-white text-xs px-4 py-3 rounded-xl shadow-2xl z-50 flex items-center space-x-2 border border-slate-700';
+            toast.innerHTML = `<i class="fa-solid fa-circle-info text-emerald-400"></i><span>${msg}</span>`;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3500);
+        }
+
+        // Export Analysis Worksheet
+        function downloadAnalysis() {
+            const id = document.getElementById('mhs-identity').value.trim() || 'Mahasiswa_Belum_Diisi';
+            const topic = document.getElementById('mhs-topic').value.trim() || '(Belum diisi)';
+            const ans1 = document.getElementById('ans-1').value.trim();
+            const ans2 = document.getElementById('ans-2').value.trim();
+
+            if (!ans1 && !ans2) {
+                showToast('Harap isi kolom analisis terlebih dahulu sebelum mengunduh.');
+                return;
+            }
+
+            const text = `====================================================================\n` +
+                `LEMBAR ANALISIS MODEL PEMBELAJARAN INOVATIF ABAD KE-21\n` +
+                `Mata Kuliah: Teori Belajar dan Pembelajaran\n` +
+                `====================================================================\n\n` +
+                `Identitas Mahasiswa : ${id}\n` +
+                `Bidang Studi/Topik  : ${topic}\n\n` +
+                `1. ANALISIS KOGNITIF SOSIAL (OBSERVATIONAL LEARNING, SELF-EFFICACY, SELF-REGULATION):\n` +
+                `${ans1 || '(Belum diisi)'}\n\n` +
+                `--------------------------------------------------------------------\n` +
+                `2. KOMPARASI MODEL PEMBELAJARAN INOVATIF (CTL, PjBL, KOOPERATIF):\n` +
+                `${ans2 || '(Belum diisi)'}\n\n` +
+                `====================================================================`;
+
+            const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Analisis_Pembelajaran_Inovatif_${id.replace(/[^a-z0-9]/gi, '_')}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('File hasil analisis berhasil diunduh!');
+        }
+    </script>
+</body>
+</html>
